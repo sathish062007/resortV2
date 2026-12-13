@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUVAI — 1080×1920 Desktop + Mobile Reel Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #e6e6e8;
+      font-family: 'Archivo', system-ui, sans-serif;
+      color: #161618;
+    }
+
+    .reel-canvas {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: top left;
+      background:
+        radial-gradient(circle at 50% 44%, #f4f4f6 0%, #e7e7ea 58%, #dcdce0 100%);
+      padding: 46px 46px 38px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* Top Chip Bar */
+    .reel-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .reel-pills {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .reel-pill {
+      padding: 11px 22px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+      font-size: 21px;
+      font-weight: 600;
+      color: #202024;
+    }
+
+    .reel-brand-pill {
+      padding: 12px 26px;
+      border-radius: 999px;
+      background: #141416;
+      color: #ffffff;
+      font-size: 21px;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+    }
+
+    /* Center Status Pill */
+    .reel-mode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 30px;
+      border-radius: 999px;
+      background: #ffffff;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      margin-bottom: 36px;
+    }
+
+    .reel-mode-pill__dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #e11d48;
+      box-shadow: 0 0 12px rgba(225, 29, 72, 0.65);
+    }
+
+    .reel-mode-pill__sub {
+      font-weight: 700;
+      font-size: 19px;
+      color: #8c8c94;
+      letter-spacing: 0.08em;
+    }
+
+    /* Desktop Card + Reflection */
+    .desktop-wrap {
+      position: relative;
+      width: 972px;
+      height: 608px;
+      margin-bottom: 58px;
+    }
+
+    .desktop-card {
+      position: relative;
+      width: 972px;
+      height: 608px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #2b0e08;
+      box-shadow:
+        0 30px 64px rgba(0, 0, 0, 0.22),
+        0 0 0 1px rgba(0, 0, 0, 0.08);
+      z-index: 2;
+    }
+
+    .desktop-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    .desktop-reflection {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: -44px;
+      height: 44px;
+      border-radius: 0 0 22px 22px;
+      background: linear-gradient(180deg, rgba(158, 11, 45, 0.16) 0%, transparent 100%);
+      filter: blur(8px);
+      z-index: 1;
+    }
+
+    .desktop-iframe {
+      width: 1440px;
+      height: 900px;
+      border: 0;
+      transform: scale(0.675);
+      transform-origin: top left;
+      background: #ffffff;
+    }
+
+    /* Middle Zone: Mobile Card + Side Annotations */
+    .mobile-zone {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .side-col {
+      position: absolute;
+      top: 170px;
+      width: 245px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .side-col--left { left: 4px; text-align: left; }
+    .side-col--right { right: 4px; text-align: right; align-items: flex-end; }
+
+    .side-col__eyebrow {
+      font-size: 22px;
+      font-weight: 600;
+      color: #6b6b74;
+    }
+
+    .side-col__title {
+      font-size: 46px;
+      font-weight: 900;
+      line-height: 1.05;
+      color: #161618;
+      margin: 2px 0;
+    }
+
+    .side-col__sub {
+      font-size: 22px;
+      font-weight: 600;
+      color: #6b6b74;
+    }
+
+    .side-col__bar {
+      width: 44px;
+      height: 4px;
+      border-radius: 4px;
+      background: #e11d48;
+      margin-top: 14px;
+    }
+
+    /* Floating Tilted Sticker Card */
+    .sticker {
+      margin-top: 72px;
+      position: relative;
+      width: 274px;
+      padding: 20px 22px;
+      border-radius: 22px;
+      background: #ffffff;
+      border: 4px solid #161618;
+      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.16);
+      transform: rotate(-4deg);
+    }
+
+    .sticker__reactions {
+      position: absolute;
+      top: -26px;
+      right: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 3px solid #161618;
+      font-size: 22px;
+    }
+
+    .sticker__label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      color: #161618;
+      margin-bottom: 4px;
+    }
+
+    .sticker__at {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #e11d48;
+      color: #ffffff;
+      font-size: 14px;
+    }
+
+    .sticker__quote {
+      font-family: 'Anton', sans-serif;
+      font-size: 56px;
+      line-height: 1;
+      color: #161618;
+      margin-bottom: 6px;
+    }
+
+    .sticker__quote span {
+      color: #e11d48;
+    }
+
+    .sticker__foot {
+      font-size: 17px;
+      font-weight: 800;
+      color: #36363c;
+    }
+
+    /* Mobile Screen */
+    .phone-wrap {
+      position: relative;
+      width: 380px;
+      height: 822px;
+    }
+
+    .phone-card {
+      position: relative;
+      width: 380px;
+      height: 822px;
+      border-radius: 42px;
+      overflow: hidden;
+      background: #2b0e08;
+      box-shadow:
+        0 34px 72px rgba(0, 0, 0, 0.28),
+        0 0 0 2px rgba(20, 20, 22, 0.14);
+      z-index: 2;
+    }
+
+    .phone-iframe {
+      width: 390px;
+      height: 844px;
+      border: 0;
+      transform: scale(0.9744);
+      transform-origin: top left;
+      background: #ffffff;
+    }
+
+    .phone-reflection {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: -36px;
+      height: 36px;
+      border-radius: 0 0 36px 36px;
+      background: linear-gradient(180deg, rgba(158, 11, 45, 0.2) 0%, transparent 100%);
+      filter: blur(8px);
+      z-index: 1;
+    }
+
+    /* Splash Intro Overlay inside both screens (0s - 2.4s) */
+    .splash-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      background: radial-gradient(circle at 50% 45%, #5b180d 0%, #1d0805 80%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      transition: opacity 0.45s ease;
+      pointer-events: none;
+    }
+
+    .splash-overlay.is-hidden {
+      opacity: 0;
+    }
+
+    .splash-logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: 'Anton', sans-serif;
+      font-size: 74px;
+      letter-spacing: 0.06em;
+    }
+
+    .splash-flame {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #e84e1b;
+      border: 4px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      color: #f7c61f;
+    }
+
+    .splash-sub {
+      margin-top: 22px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.28em;
+      color: rgba(255, 255, 255, 0.56);
+    }
+
+    .phone-card .splash-logo { font-size: 52px; }
+    .phone-card .splash-flame { width: 42px; height: 42px; font-size: 22px; }
+
+    /* Bottom Copyright Row */
+    .reel-bottom {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 22px;
+      font-size: 20px;
+      font-weight: 600;
+      color: #36363c;
+    }
+
+    .reel-bottom__badge {
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      font-size: 19px;
+      font-weight: 700;
+      color: #161618;
+    }
+
+    .reel-bottom__badge span {
+      color: #8c8c94;
+      font-weight: 600;
+      margin-left: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="reel-canvas" id="reelCanvas">
+    <div class="reel-top">
+      <div class="reel-pills">
+        <span class="reel-pill">Full Stack</span>
+        <span class="reel-pill">UI / UX</span>
+        <span class="reel-pill">Backend</span>
+        <span class="reel-pill">Live Site</span>
+      </div>
+      <div class="reel-brand-pill">@hasatz.solutions</div>
+    </div>
+
+    <div class="reel-mode-pill">
+      <span class="reel-mode-pill__dot"></span>
+      <span>DESKTOP + MOBILE</span>
+      <span class="reel-mode-pill__sub">BUILD</span>
+    </div>
+
+    <div class="desktop-wrap">
+      <div class="desktop-card">
+        <iframe id="desktopFrame" class="desktop-iframe" src="/index.html" title="SUVAI Desktop View"></iframe>
+        <div class="splash-overlay" id="desktopSplash">
+          <div class="splash-logo">
+            <span class="splash-flame">🔥</span>
+            <span>SUVAI</span>
+          </div>
+          <div class="splash-sub">FIRING UP SUVAI...</div>
+        </div>
+      </div>
+      <div class="desktop-reflection"></div>
+    </div>
+
+    <div class="mobile-zone">
+      <div class="side-col side-col--left">
+        <span class="side-col__eyebrow">Pixel-perfect</span>
+        <strong class="side-col__title">UI</strong>
+        <span class="side-col__sub">front to back</span>
+        <span class="side-col__bar"></span>
+
+        <div class="sticker">
+          <div class="sticker__reactions">🔥 😋</div>
+          <div class="sticker__label"><span class="sticker__at">@</span> COMMENT</div>
+          <div class="sticker__quote">"suvai"<span>|</span></div>
+          <div class="sticker__foot">for the project files</div>
+        </div>
+      </div>
+
+      <div class="phone-wrap">
+        <div class="phone-card">
+          <iframe id="mobileFrame" class="phone-iframe" src="/index.html" title="SUVAI Mobile View"></iframe>
+          <div class="splash-overlay" id="mobileSplash">
+            <div class="splash-logo">
+              <span class="splash-flame">🔥</span>
+              <span>SUVAI</span>
+            </div>
+            <div class="splash-sub">FIRING UP SUVAI...</div>
+          </div>
+        </div>
+        <div class="phone-reflection"></div>
+      </div>
+
+      <div class="side-col side-col--right">
+        <span class="side-col__eyebrow">APIs &amp; data</span>
+        <strong class="side-col__title">Backend</strong>
+        <span class="side-col__sub">built in-house</span>
+        <span class="side-col__bar"></span>
+      </div>
+    </div>
+
+    <div class="reel-bottom">
+      <span>© 2026 Hasatz Solutions Private Limited. All rights reserved.</span>
+      <div class="reel-bottom__badge">hasatz.solutions <span>| full stack</span></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('reelCanvas');
+      const desktopFrame = document.getElementById('desktopFrame');
+      const mobileFrame = document.getElementById('mobileFrame');
+      const desktopSplash = document.getElementById('desktopSplash');
+      const mobileSplash = document.getElementById('mobileSplash');
+
+      function fitCanvas() {
+        const s = Math.min(window.innerWidth / 1080, window.innerHeight / 1920);
+        canvas.style.transform = `scale(${s.toFixed(5)})`;
+      }
+      fitCanvas();
+      window.addEventListener('resize', fitCanvas);
+
+      const TOTAL_SEC = 60.14;
+      const triggered = new Set();
+
+      function clickOnce(key, lDoc, pDoc, selector) {
+        if (triggered.has(key)) return;
+        triggered.add(key);
+        const lEl = lDoc && lDoc.querySelector(selector);
+        const pEl = pDoc && pDoc.querySelector(selector);
+        if (lEl) lEl.click();
+        if (pEl) pEl.click();
+      }
+
+      function scrollRatio(frame, ratio) {
+        const win = frame.contentWindow;
+        const doc = frame.contentDocument;
+        if (!win || !doc) return;
+        const maxY = Math.max(1, doc.documentElement.scrollHeight - win.innerHeight);
+        win.scrollTo({ top: Math.round(maxY * ratio), behavior: 'auto' });
+      }
+
+      function lerp(a, b, k) {
+        return a + (b - a) * Math.max(0, Math.min(1, k));
+      }
+
+      // 60-second synchronized choreography matching the reference video beats
+      window.applyReelTime = function (tSec) {
+        const t = Math.max(0, Math.min(TOTAL_SEC, tSec));
+        const lDoc = desktopFrame.contentDocument;
+        const pDoc = mobileFrame.contentDocument;
+
+        // 0s - 2.4s: Dark SUVAI splash reveal
+        const hideSplash = t >= 2.2;
+        desktopSplash.classList.toggle('is-hidden', hideSplash);
+        mobileSplash.classList.toggle('is-hidden', hideSplash);
+
+        let ratio = 0;
+
+        if (t < 8.5) {
+          // Hero rotating table + dish inspection
+          ratio = 0;
+          if (t >= 3.2) clickOnce('hero1', lDoc, pDoc, '#heroNext');
+          if (t >= 4.8) clickOnce('hero2', lDoc, pDoc, '#heroNext');
+          if (t >= 6.0) clickOnce('openDish', lDoc, pDoc, '#heroViewBtn');
+          if (t >= 7.8) clickOnce('closeDish', lDoc, pDoc, '#dishModalClose');
+        } else if (t < 16.5) {
+          // Set your own table + drop plates
+          const k = (t - 8.5) / 8.0;
+          ratio = lerp(0, 0.11, Math.min(1, k * 2.2));
+          if (t >= 11.2) clickOnce('add1', lDoc, pDoc, '[data-add="wontons"]');
+          if (t >= 12.6) clickOnce('add2', lDoc, pDoc, '[data-add="springrolls"]');
+          if (t >= 14.5) clickOnce('tabWok', lDoc, pDoc, '[data-cat="wok"]');
+        } else if (t < 23.0) {
+          // Kitchen & Combos + Dining at Suvai strips
+          const k = (t - 16.5) / 6.5;
+          ratio = lerp(0.11, 0.31, k);
+          if (t >= 20.5) clickOnce('stripWok', lDoc, pDoc, '.dining-strip[data-idx="2"]');
+          if (t >= 21.8) clickOnce('stripBar', lDoc, pDoc, '.dining-strip[data-idx="7"]');
+        } else if (t < 33.0) {
+          // Cocktail reel + jelly ribbon + offers
+          const k = (t - 23.0) / 10.0;
+          ratio = lerp(0.31, 0.56, k);
+          if (t >= 31.2) clickOnce('offerNext', lDoc, pDoc, '#offersNext');
+        } else if (t < 45.0) {
+          // 3D Menu Book scroll flip (Cover -> Dim Sum -> From the Wok -> Roast p.06 -> Noodles p.08 -> Tasting)
+          const k = (t - 33.0) / 12.0;
+          ratio = lerp(0.56, 0.80, k);
+        } else if (t < 52.5) {
+          // Fire & Steam split wipe + Every Night Has a Mood
+          const k = (t - 45.0) / 7.5;
+          ratio = lerp(0.80, 0.91, k);
+          if (t >= 50.0) clickOnce('moodCard', lDoc, pDoc, '.mood-card[data-night="neon-fridays"]');
+        } else {
+          // Book a Table + Hasatz Solutions Private Limited footer
+          const k = (t - 52.5) / 7.64;
+          ratio = lerp(0.91, 1.0, k);
+          if (t >= 54.5) clickOnce('zoneTerrace', lDoc, pDoc, '[data-zone="terrace"]');
+          if (t >= 56.2) clickOnce('zoneSunset', lDoc, pDoc, '[data-zone="sunset-deck"]');
+        }
+
+        scrollRatio(desktopFrame, ratio);
+        scrollRatio(mobileFrame, ratio);
+      };
+
+      // Live playback if opened directly in browser without ?manual=1
+      if (!new URLSearchParams(window.location.search).has('manual')) {
+        let start = null;
+        function tick(ts) {
+          if (!start) start = ts;
+          const elapsed = ((ts - start) / 1000) % TOTAL_SEC;
+          if (elapsed < 0.08) triggered.clear();
+          window.applyReelTime(elapsed);
+          requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+    })();
+  </script>
+</body>
+</html>

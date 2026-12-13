@@ -1,0 +1,383 @@
+/* ==========================================================================
+   css/base.css — Reset, Fonts, Shared Chrome (Floating Nav & Bottom Ticker)
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  background: var(--color-white);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-white);
+  color: var(--color-ink);
+  overflow-x: clip;
+  line-height: 1.5;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Dietary Indicators (Veg / Non-Veg Indian-style squares) */
+.diet-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1.5px solid var(--color-nonveg);
+  flex-shrink: 0;
+}
+
+.diet-mark::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-nonveg);
+}
+
+.diet-mark--veg {
+  border-color: var(--color-veg);
+}
+
+.diet-mark--veg::after {
+  background: var(--color-veg);
+}
+
+/* Shared Display Headings & Eyebrows */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-wide);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-crimson);
+}
+
+.eyebrow--ruled::before,
+.eyebrow--ruled::after {
+  content: '';
+  width: 34px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.5;
+}
+
+.display-title {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 0.94;
+}
+
+/* ==========================================================================
+   Floating Top Navigation Pill
+   ========================================================================== */
+.site-nav-wrap {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 900;
+  width: min(1040px, calc(100% - 28px));
+  pointer-events: none;
+}
+
+.site-nav {
+  pointer-events: auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: var(--nav-height);
+  padding: 6px 10px 6px 20px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(95deg, #7e0c22 0%, #98102a 55%, #730a1f 100%);
+  box-shadow: var(--shadow-nav);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+}
+
+.nav-progress {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.nav-progress__bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--color-sun-yellow), var(--color-flame-orange));
+  transition: width 0.08s linear;
+}
+
+/* Brand Logo ("THE WOK" + flame wok icon) */
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.brand-logo__svg {
+  height: 36px;
+  width: auto;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-link {
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-wide);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.94);
+  transition: background-color 0.16s ease, transform 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--color-sun-yellow);
+}
+
+.nav-link.is-active {
+  background: linear-gradient(180deg, #ffd43b 0%, #f5b81e 100%);
+  color: var(--color-ink);
+  box-shadow: 0 4px 14px rgba(247, 198, 31, 0.35);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-nav-3d {
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid rgba(247, 198, 31, 0.75);
+  font-family: var(--font-wide);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--color-white);
+  background: rgba(26, 17, 16, 0.18);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-nav-3d:hover {
+  background: rgba(247, 198, 31, 0.16);
+  color: var(--color-sun-yellow);
+}
+
+.btn-nav-book {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 6px 5px 18px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, #ffd43b 0%, #f5b81e 100%);
+  color: var(--color-ink);
+  font-family: var(--font-wide);
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s var(--ease-spring);
+}
+
+.btn-nav-book:hover {
+  transform: translateY(-1px);
+}
+
+.btn-nav-book__arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--color-crimson);
+  color: var(--color-white);
+  font-size: 0.9rem;
+}
+
+.nav-mobile-toggle {
+  display: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--color-white);
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+/* ==========================================================================
+   Bottom Marquee Ticker
+   ========================================================================== */
+.bottom-ticker {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--ticker-height);
+  z-index: 850;
+  background: linear-gradient(90deg, #9e0b2d 0%, #df3320 50%, #9e0b2d 100%);
+  color: var(--color-white);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.bottom-ticker__track {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  will-change: transform;
+  animation: tickerScroll 36s linear infinite;
+}
+
+.bottom-ticker:hover .bottom-ticker__track {
+  animation-play-state: paused;
+}
+
+.bottom-ticker__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  padding-right: 20px;
+  font-family: var(--font-wide);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.bottom-ticker__star {
+  color: var(--color-sun-yellow);
+  font-size: 0.85rem;
+}
+
+@keyframes tickerScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ==========================================================================
+   Responsive Nav & Global Tweaks
+   ========================================================================== */
+@media (max-width: 960px) {
+  .nav-links,
+  .btn-nav-3d {
+    display: none;
+  }
+
+  .nav-mobile-toggle {
+    display: inline-flex;
+  }
+
+  .site-nav {
+    padding: 6px 8px 6px 14px;
+    height: 54px;
+  }
+
+  .btn-nav-book {
+    padding: 4px 5px 4px 12px;
+    font-size: 0.65rem;
+    gap: 6px;
+  }
+
+  .btn-nav-book__arrow {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+.mobile-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  background: rgba(61, 21, 9, 0.92);
+  backdrop-filter: blur(14px);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  color: var(--color-white);
+}
+
+.mobile-drawer.is-open {
+  display: flex;
+}
+
+.mobile-drawer a,
+.mobile-drawer button {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.mobile-drawer__close {
+  position: absolute;
+  top: 20px;
+  right: 22px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  font-size: 1.3rem !important;
+  font-family: var(--font-body) !important;
+}
